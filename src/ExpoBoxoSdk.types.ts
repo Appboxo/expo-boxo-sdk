@@ -2,6 +2,11 @@ export type AuthEventPayload = {
   appId: string;
 };
 
+export type MiniappCodeChallenge = {
+  codeChallenge: string | null;
+  codeChallengeMethod: string | null;
+};
+
 export type PaymentData = {
   appId: string;
   transactionToken?: string;

@@ -112,6 +112,14 @@ public class ExpoBoxoSdkModule: Module {
             }
         }
 
+        AsyncFunction("getCodeChallenge") { (appId : String) -> [String : Any] in
+            let miniapp = Boxo.shared.getExistingMiniapp(appId: appId)
+            return [
+                "codeChallenge" : miniapp?.codeChallenge ?? NSNull(),
+                "codeChallengeMethod" : miniapp?.codeChallengeMethod ?? NSNull()
+            ]
+        }.runOnQueue(.main)
+
         Function("setAuthTokens") { (appId : String, tokens: [String : Any]) in
             DispatchQueue.main.async {
                 Boxo.shared.getMiniapp(appId: appId).setAuthTokens(tokens)

@@ -44,6 +44,9 @@ android/keystores/debug.keystore
 #
 example/ios/Pods
 
+# Prebuilt BoxoSDK, see scripts/fetch-ios-sdk.sh
+ios/Frameworks
+
 # Ruby
 example/vendor/
 
