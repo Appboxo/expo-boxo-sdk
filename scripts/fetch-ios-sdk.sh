@@ -10,7 +10,9 @@ REPO="https://github.com/Appboxo/boxo-ios-spm.git"
 DEST="$(cd "$(dirname "$0")/.." && pwd)/ios/Frameworks"
 MARKER="$DEST/.version"
 
-if [ "$(cat "$MARKER" 2>/dev/null || true)" = "$COMMIT" ]; then
+if [ "$(cat "$MARKER" 2>/dev/null || true)" = "$COMMIT" ] &&
+  [ -f "$DEST/BoxoSDK.xcframework/Info.plist" ] &&
+  [ -f "$DEST/Lottie.xcframework/Info.plist" ]; then
   echo "BoxoSDK $VERSION is already in ios/Frameworks"
   exit 0
 fi
