@@ -1,6 +1,6 @@
 {
   "name": "@appboxo/expo-boxo-sdk",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "description": "Expo wrapper over Boxo SDK for IOS and Android.",
   "main": "build/index.js",
   "types": "build/index.d.ts",
@@ -9,6 +9,8 @@
     "clean": "expo-module clean",
     "lint": "expo-module lint",
     "test": "expo-module test",
+    "fetch:ios": "bash scripts/fetch-ios-sdk.sh",
+    "prepack": "npm run fetch:ios",
     "prepare": "expo-module prepare",
     "prepublishOnly": "expo-module prepublishOnly",
     "expo-module": "expo-module",

@@ -19,11 +19,17 @@ npm install @appboxo/expo-boxo-sdk
 }
 ```
 
+## iOS
+
+- Minimum iOS version: 15.0.
+- The package brings `BoxoSDK` 1.36.2 and `Lottie` with it. Do not add the `BoxoSDK` pod or `Lottie` to your app separately.
+
 ## API
 
 * [`setConfig(...)`](#setconfig)
 * [`openMiniapp(...)`](#openminiapp)
 * [`setAuthCode(...)`](#setauthcode)
+* [`getCodeChallenge(...)`](#getcodechallenge)
 * [`closeMiniapp(...)`](#closeminiapp)
 * [`sendCustomEvent(...)`](#sendcustomevent)
 * [`sendPaymentEvent(...)`](#sendpaymentevent)
@@ -94,6 +100,33 @@ setAuthCode(appId: string, authCode: string)
 ```
 
 get AuthCode from hostapp backend and send it to miniapp
+
+--------------------
+
+
+### getCodeChallenge(...)
+
+```typescript
+getCodeChallenge(appId: string): Promise<MiniappCodeChallenge>
+```
+
+PKCE values of an open miniapp. They are set before `onAuth` is called. Both are null when the miniapp is not open or PKCE is not enabled.
+
+| Prop                      | Type                        |
+| ------------------------- | --------------------------- |
+| **`codeChallenge`**       | <code>string \| null</code> |
+| **`codeChallengeMethod`** | <code>string \| null</code> |
+
+If PKCE is enabled for your host app, get the code challenge in `onAuth` and use it when you request the auth code:
+
+```typescript
+Boxo.addAuthListener(async ({ appId }) => {
+  const { codeChallenge, codeChallengeMethod } = await Boxo.getCodeChallenge(appId);
+  // getAuthCode is your own backend call
+  const authCode = await getAuthCode(codeChallenge, codeChallengeMethod);
+  Boxo.setAuthCode(appId, authCode);
+});
+```
 
 --------------------
 

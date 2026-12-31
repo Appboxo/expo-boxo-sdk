@@ -12,6 +12,7 @@ import io.boxo.js.params.PaymentData
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import expo.modules.kotlin.Promise
+import expo.modules.kotlin.functions.Queues
 import io.boxo.sdk.*
 
 class ExpoBoxoSdkModule : Module() {
@@ -205,6 +206,14 @@ class ExpoBoxoSdkModule : Module() {
             Boxo.getMiniapp(appId)
                 .setAuthCode(authCode)
         }
+
+        AsyncFunction("getCodeChallenge") { appId: String ->
+            val miniapp = Boxo.getExistingMiniapp(appId)
+            mapOf(
+                "codeChallenge" to miniapp?.codeChallenge,
+                "codeChallengeMethod" to miniapp?.codeChallengeMethod
+            )
+        }.runOnQueue(Queues.MAIN)
 
         Function("setAuthTokens") { appId: String, tokens: Map<String, String> ->
             Boxo.getMiniapp(appId)

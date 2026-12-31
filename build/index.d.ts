@@ -1,5 +1,5 @@
 import { Subscription } from 'expo-modules-core';
-import { MiniappListResult, MiniappData, LifecycleData, CustomEventData, PaymentData, AuthEventPayload, ConfigOptions, MiniappOptions } from './ExpoBoxoSdk.types';
+import { MiniappListResult, MiniappData, LifecycleData, CustomEventData, PaymentData, AuthEventPayload, ConfigOptions, MiniappOptions, MiniappCodeChallenge } from './ExpoBoxoSdk.types';
 /**
  * Set global configs
  */
@@ -12,6 +12,11 @@ export declare function openMiniapp(options: MiniappOptions): void;
  * get AuthCode from hostapp backend and send it to miniapp
  */
 export declare function setAuthCode(appId: string, authCode: string): void;
+/**
+ * PKCE values of an open miniapp. They are set before `onAuth` is called.
+ * Both are null when the miniapp is not open or PKCE is not enabled.
+ */
+export declare function getCodeChallenge(appId: string): Promise<MiniappCodeChallenge>;
 /**
  * get AuthTokens from hostapp backend and send it to miniapp
  */
@@ -46,5 +51,5 @@ export declare function addCustomEventListener(listener: (event: CustomEventData
 export declare function addPaymentEventListener(listener: (event: PaymentData) => void): Subscription;
 export declare function addMiniappLifecycleListener(listener: (lifecycleData: LifecycleData) => void): Subscription;
 export declare function addMiniappListListener(listener: (result: MiniappListResult) => void): Subscription;
-export { MiniappListResult, MiniappData, LifecycleData, CustomEventData, PaymentData, AuthEventPayload, ConfigOptions, MiniappOptions };
+export { MiniappListResult, MiniappData, LifecycleData, CustomEventData, PaymentData, AuthEventPayload, ConfigOptions, MiniappOptions, MiniappCodeChallenge };
 //# sourceMappingURL=index.d.ts.map

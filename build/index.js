@@ -19,6 +19,13 @@ export function setAuthCode(appId, authCode) {
     ExpoBoxoSdkModule.setAuthCode(appId, authCode);
 }
 /**
+ * PKCE values of an open miniapp. They are set before `onAuth` is called.
+ * Both are null when the miniapp is not open or PKCE is not enabled.
+ */
+export function getCodeChallenge(appId) {
+    return ExpoBoxoSdkModule.getCodeChallenge(appId);
+}
+/**
  * get AuthTokens from hostapp backend and send it to miniapp
  */
 export function setAuthTokens(appId, tokens) {
